@@ -1,3 +1,5 @@
+.gitignore
+build_release.bat
 # Build folders
 bin/
 build/
@@ -10,7 +12,6 @@ FSS_Distribution/
 *.jar
 *.exe
 *.class
-*.bat
 
 # Python build
 __pycache__/
