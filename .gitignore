@@ -1,0 +1,22 @@
+# Build folders
+bin/
+build/
+dist/
+package/
+installer/
+FSS_Distribution/
+
+# Compiled files
+*.jar
+*.exe
+*.class
+*.bat
+
+# Python build
+__pycache__/
+*.spec
+
+# Temporary
+*.log
+*.iss
+*.spec

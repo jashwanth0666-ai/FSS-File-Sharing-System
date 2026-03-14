@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSS v3 - Pro Edition </title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- LOGIN OVERLAY -->
+    <div id="login-overlay" class="overlay">
+        <div class="glass-card login-card">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" class="pulse-icon">
+                    <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15M7 10L12 15M12 15L17 10M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h2>FSS Pro Edition</h2>
+            <p>Enter the access code to proceed.</p>
+            <form id="login-form">
+                <input type="password" id="password-input" placeholder="Enter Code" required>
+                <button type="submit">Access Files</button>
+            </form>
+            <div id="login-error" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- MEDIA MODAL -->
+    <div id="media-modal" class="overlay hidden" style="background:rgba(0,0,0,0.85); z-index:2000;">
+        <div style="position:absolute; top:20px; right:30px; color:white; font-size:2em; font-weight:bold; cursor:pointer;" onclick="closeMedia()">×</div>
+        <div style="max-width:90%; max-height:90%; display:flex; justify-content:center; align-items:center;">
+            <video id="media-video" controls style="max-width:100%; max-height:85vh; border-radius:12px; display:none; border:2px solid var(--glass-border); box-shadow:0 10px 40px rgba(0,0,0,0.8);"></video>
+            <img id="media-img" style="max-width:100%; max-height:85vh; border-radius:12px; display:none; border:2px solid var(--glass-border); box-shadow:0 10px 40px rgba(0,0,0,0.8);">
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div id="dashboard" class="dashboard-layout hidden">
+        <aside class="sidebar glass-card">
+            <h2>FSS v3.0</h2>
+            <nav>
+                <a href="#" class="active">My Files</a>
+                <a href="#" onclick="logout()">Disconnect</a>
+            </nav>
+            <div class="developer-credit">
+                Built by <span>Jashwanth Sai</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar glass-card">
+                <div class="search-wrap">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="seaarch-input" placeholder="Search files...">
+                </div>
+                
+                <div id="admin-actions" style="display:flex; gap:10px; align-items:center;">
+                    <button class="btn-primary" onclick="createNewFolder()" style="background:var(--glass-bg); color:var(--text-color); border:1px solid var(--glass-border);">📁 New Folder</button>
+                    <div class="upload-btn-wrapper">
+                        <button class="btn-primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                            </svg>
+                            Upload File
+                        </button>
+                        <input type="file" id="file-uploader" name="myfile" multiple />
+                    </div>
+                </div>
+                
+                <div id="drop-zone" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(88, 166, 255, 0.2); backdrop-filter:blur(5px); z-index:999; display:none; justify-content:center; align-items:center; color:white; font-size:2em; font-weight:bold; pointer-events:none; border: 4px dashed var(--primary);">
+                    Drop files to upload here!
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="breadcrumb" id="breadcrumb" style="display:flex; align-items:center; gap:8px; margin-bottom: 20px; color:#8b949e; font-size:0.9em; flex-wrap:wrap; background:rgba(0,0,0,0.2); padding:10px 15px; border-radius:8px;">
+                    <!-- Breadcrumbs injected by JS -->
+                </div>
+                <div id="transfer-progress-container" class="hidden glass-card mb-4" style="padding: 15px;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                        <span id="transfer-title" style="font-weight:600;">Transferring...</span>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <span id="transfer-stats" style="color:#58a6ff; font-weight:600; font-size:0.9em;">0%</span>
+                            <button id="transfer-pause-btn" style="background:transparent; color:var(--text-color); border:1px solid #58a6ff; border-radius:4px; padding:2px 8px; cursor:pointer;" onclick="window.toggleTransferPause()">⏯️</button>
+                            <button id="transfer-cancel-btn" style="background:transparent; color:#f85149; border:1px solid #f85149; border-radius:4px; padding:2px 8px; cursor:pointer;" onclick="window.cancelCurrentTransfer()">❌</button>
+                        </div>
+                    </div>
+                    <div class="progress-bar mt-2">
+                        <div class="progress-fill" id="transfer-fill"></div>
+                    </div>
+                    <div id="transfer-speed" style="font-size:0.75em; color:#8b949e; margin-top:8px; text-align:right;"></div>
+                </div>
+
+                <div class="files-grid" id="files-grid">
+                    <!-- Files injected by JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
