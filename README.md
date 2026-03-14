@@ -1,9 +1,11 @@
 ![Java](https://img.shields.io/badge/Java-17-orange)
 ![Platform](https://img.shields.io/badge/Platform-Windows-blue)
-![License](https://img.shields.io/badge/License-NE-green)
 ![Version](https://img.shields.io/badge/Version-3.0-purple)
 
 # FSS v3.0 – File Sharing System 🚀
+
+## Download
+[![Download Installer](https://img.shields.io/badge/Download-FSS_Setup-blue?style=for-the-badge)](https://github.com/jashwanth0666-ai/FSS-File-Sharing-System/releases/latest)
 
 FSS (File Sharing System) is a high-performance **LAN file sharing platform** that allows users to securely transfer files between **desktop and mobile devices** using a modern web interface.
 
