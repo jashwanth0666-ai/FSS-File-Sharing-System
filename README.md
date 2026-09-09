@@ -84,14 +84,19 @@ guest
 
 ---
 
-## 👨‍💻 Developer
+## 👤 Developer Details
 
 **B Jashwanth Sai**
+
+- **Project Name:** FSS-File-Sharing-System
+- **GitHub Username:** jashwanth0666-ai
+- **Course:** B.Tech Computer Science Engineering
+- **College:** MIT Kundapura
+
+---
 
 GitHub: https://github.com/jashwanth0666-ai
 LinkedIn: https://www.linkedin.com/in/jashwanth-sai-57601a300
 
 ---
 
-## 📄 License
-for personal use-only
